@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Master Alliance Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Player Login Modal -->
+    <div id="player-login-modal" class="fixed inset-0 center-flex z-50 p-4">
+        <div class="glass-effect p-8 w-full max-w-sm text-center">
+            <h2 class="text-2xl font-bold mb-6 text-white text-shadow">Enter Your In-Game Name</h2>
+            <form id="player-login-form">
+                <input type="text" id="username-input" placeholder="Your Username" class="w-full glass-input p-3 mb-4" required>
+                <button type="submit" class="w-full glass-button text-white font-bold py-3 px-4">Enter</button>
+            </form>
+            <button id="r4-login-prompt-button" class="mt-4 text-sm text-blue-400 hover:text-blue-300">R4 Login</button>
+        </div>
+    </div>
+
+    <!-- ADMIN Login Modal -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 center-flex z-50 p-4">
+        <div class="glass-effect p-8 w-full max-w-sm text-center">
+            <h2 class="text-2xl font-bold mb-6 text-white text-shadow">R4 Access</h2>
+            <form id="admin-login-form">
+                <input type="password" id="admin-key-input" placeholder="Enter Access Key" class="w-full glass-input p-3 mb-4" required>
+                <button type="submit" class="w-full glass-button text-white font-bold py-3 px-4">Login</button>
+                <p id="admin-error-msg" class="text-red-400 mt-2 h-4"></p>
+            </form>
+            <button id="player-login-prompt-button" class="mt-4 text-sm text-blue-400 hover:text-blue-300">Back to Player Login</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden container mx-auto p-4 sm:p-8 text-center">
+        <header class="mb-8">
+            <div class="flex justify-between items-center">
+                <div class="w-20"></div>
+                <div class="flex-grow">
+                    <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2 text-shadow">Build Master Alliance</h1>
+                    <p class="text-lg sm:text-xl text-gray-300 text-shadow">Versus Event Command Center</p>
+                </div>
+                <div class="w-20 flex justify-end">
+                     <button id="logout-button" title="Logout" class="glass-button h-12 w-12 rounded-full text-white font-bold flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <div class="glass-effect p-6 sm:p-8 mt-4">
+            <h2 class="text-3xl font-bold mb-6 text-white text-shadow">Select a Week to View Stats</h2>
+            <div id="navigation-links" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="week1.html" class="nav-link">Week 1 Stats</a>
+                <a href="#" class="nav-link disabled">Week 2 Stats</a>
+                <a href="#" class="nav-link disabled">Week 3 Stats</a>
+                <a href="#" class="nav-link disabled">Week 4 Stats</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const playerLoginModal = document.getElementById('player-login-modal');
+            const adminLoginModal = document.getElementById('admin-login-modal');
+            const mainContent = document.getElementById('main-content');
+            
+            const playerLoginForm = document.getElementById('player-login-form');
+            const adminLoginForm = document.getElementById('admin-login-form');
+            
+            const r4LoginPromptBtn = document.getElementById('r4-login-prompt-button');
+            const playerLoginPromptBtn = document.getElementById('player-login-prompt-button');
+            const logoutButton = document.getElementById('logout-button');
+
+            const adminKeyInput = document.getElementById('admin-key-input');
+            const adminErrorMsg = document.getElementById('admin-error-msg');
+            const usernameInput = document.getElementById('username-input');
+
+            const ACCESS_KEY = 'buds';
+
+            function checkLoginState() {
+                if (localStorage.getItem('bma_username')) {
+                    playerLoginModal.classList.add('hidden');
+                    adminLoginModal.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                } else {
+                    playerLoginModal.classList.remove('hidden');
+                    adminLoginModal.classList.add('hidden');
+                    mainContent.classList.add('hidden');
+                }
+            }
+
+            r4LoginPromptBtn.addEventListener('click', () => {
+                playerLoginModal.classList.add('hidden');
+                adminLoginModal.classList.remove('hidden');
+            });
+
+            playerLoginPromptBtn.addEventListener('click', () => {
+                adminLoginModal.classList.add('hidden');
+                playerLoginModal.classList.remove('hidden');
+            });
+            
+            playerLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                localStorage.setItem('bma_username', usernameInput.value.trim());
+                sessionStorage.removeItem('isAdmin'); // Ensure not in admin mode
+                checkLoginState();
+            });
+
+            adminLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (adminKeyInput.value === ACCESS_KEY) {
+                    localStorage.setItem('bma_username', 'Admin'); // Log in as Admin
+                    sessionStorage.setItem('isAdmin', 'true'); // Set admin flag for the session
+                    window.location.href = 'admin.html'; // Redirect to admin page
+                } else {
+                    adminErrorMsg.textContent = 'Invalid Access Key';
+                    adminKeyInput.value = '';
+                }
+            });
+
+            logoutButton.addEventListener('click', () => {
+                localStorage.removeItem('bma_username');
+                sessionStorage.removeItem('isAdmin');
+                checkLoginState();
+            });
+
+            checkLoginState();
+        });
+    </script>
+</body>
+</html>

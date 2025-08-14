@@ -1,0 +1,151 @@
+/*
+  Main Stylesheet with Glassmorphism
+*/
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: url('images/bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+/* Helper for centering content */
+.center-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Glassmorphism Effect Class for containers */
+.glass-effect {
+    background: rgba(20, 20, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Styling for the main navigation links on index.html */
+.nav-link {
+    background: rgba(30, 41, 59, 0.7);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.nav-link:hover {
+    background: rgba(59, 130, 246, 0.7);
+    border-color: rgba(59, 130, 246, 0.8);
+    transform: translateY(-5px);
+}
+
+.nav-link.disabled {
+    background: rgba(55, 65, 81, 0.5);
+    color: #9ca3af;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* Text shadow for better readability */
+.text-shadow {
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Input field styling */
+.glass-input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 0.5rem;
+}
+.glass-input:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: #3b82f6;
+    outline: none;
+}
+
+/* Primary Button styling */
+.glass-button {
+    border-radius: 0.5rem;
+    background: rgba(59, 130, 246, 0.6);
+    border: 1px solid rgba(59, 130, 246, 0.8);
+    transition: all 0.3s ease;
+}
+.glass-button:hover {
+    background: rgba(59, 130, 246, 0.8);
+}
+
+/* Secondary Button for "Back to Hub" */
+.glass-button-secondary {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: rgba(55, 65, 81, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d1d5db;
+    transition: all 0.3s ease;
+}
+
+.glass-button-secondary:hover {
+    background: rgba(75, 85, 99, 0.8);
+    color: white;
+}
+
+/* Table specific styles */
+.table-glass {
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    overflow: hidden;
+}
+
+#stats-table-body tr {
+    transition: background-color 0.2s ease-in-out;
+}
+
+#stats-table-body tr:not(.no-hover):hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Highlight style for the logged-in user's row */
+.highlight {
+    background-color: rgba(59, 130, 246, 0.4) !important;
+    color: white;
+}
+
+/* Conditional formatting for Top 3 MVPs */
+.gold { background-color: rgba(255, 215, 0, 0.15); border-left: 4px solid #FFD700; }
+.silver { background-color: rgba(192, 192, 192, 0.15); border-left: 4px solid #C0C0C0; }
+.bronze { background-color: rgba(205, 127, 50, 0.2); border-left: 4px solid #CD7F32; }
+
+/* Styles for Admin Editable Table */
+.editable-input {
+    width: 100%;
+    min-width: 80px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    text-align: right;
+}
+.editable-input:focus {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: #3b82f6;
+    outline: none;
+}
